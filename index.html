@@ -17,20 +17,31 @@ a.card:active{transform:scale(.99)}
 a.card b{display:block;font-size:21px}
 a.card span{color:#5a6a57;font-size:16px}
 .nl{--c:#c98a1b}.hi{--c:#2f6fed}.ge{--c:#1f9a5b}.fr{--c:#7b4fc9}.sc{--c:#c0392b}.ma{--c:#0f7c8c}
+details{margin:12px 0}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 2px 8px #0002;border-left:10px solid var(--c);font-size:23px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary small{margin-left:auto;font-size:16px;color:#5a6a57}
+summary::after{content:"▾";margin-left:12px;color:var(--c)}
+details[open] summary{background:var(--c);color:#fff}
+details[open] summary small,details[open] summary::after{color:#fff}
+details a.card{margin-left:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>👋 Salut Yaso !</h1>
-<p class="sub">Choisis ta matière, puis ton exercice.</p>
+<p class="sub">Touche une matière pour voir les exercices.</p>
 
-<h2 class="hi" style="color:#2f6fed">📜 Histoire</h2>
+<details class="hi" name="m">
+<summary>📜 Histoire<small>4</small></summary>
 <a class="card hi" href="histoire-examen.html"><b>🎓 Objectif examen</b><span>Plan, cartes mentales, méthode savoir-faire, examen blanc</span></a>
 <a class="card hi" href="histoire-examen-imprimer.pdf"><b>🖨️ Examen – version à imprimer</b><span>PDF A4 · corrigé à la fin</span></a>
 <a class="card hi" href="histoire-enquete5.html"><b>📚 Enquête 5 – chapitre complet</b><span>Quiz, schémas à compléter, 12 mois, textes à trous, vocabulaire</span></a>
 <a class="card hi" href="histoire-enquete5-partie.html"><b>🎯 Enquête 5 – Partie</b><span>Alimentation, rendements, classes sociales</span></a>
+</details>
 
-<h2 class="ge" style="color:#1f9a5b">🌍 Géographie</h2>
+<details class="ge" name="m">
+<summary>🌍 Géographie<small>7</small></summary>
 <a class="card ge" href="geo-relief.html"><b>⛰️ Partie 1 · Le relief – p. 3 à 18</b><span>Plaines, plateaux, montagnes, courbes de niveau</span></a>
 <a class="card ge" href="geo-relief-imprimer.pdf"><b>🖨️ Partie 1 – version à imprimer</b><span>PDF A4 · corrigé à la fin</span></a>
 <a class="card ge" href="geo-vallees.html"><b>🌊 Partie 2 · Les vallées – p. 19 à 29</b><span>Résumé en cartes mentales, méthode, exercices et entraînement</span></a>
@@ -38,19 +49,29 @@ a.card span{color:#5a6a57;font-size:16px}
 <a class="card ge" href="geo-vallees-2.html"><b>🎯 Entraînement 2 · Mes 5 pièges</b><span>Après le test : les mots, la carte, les calculs, le graphique, tout répondre + défi chrono</span></a>
 <a class="card ge" href="geo-volcans.html"><b>🌋 Partie 3 · Les volcans – p. 29 à 35</b><span>Résumé en cartes mentales, exercices et entraînement (pour le Bilan de décembre)</span></a>
 <a class="card ge" href="geo-volcans-imprimer.pdf"><b>🖨️ Partie 3 – version à imprimer</b><span>PDF A4 · corrigé à la fin</span></a>
+</details>
 
-<h2 class="fr" style="color:#7b4fc9">📖 Français</h2>
+<details class="fr" name="m">
+<summary>📖 Français<small>1</small></summary>
 <a class="card fr" href="francais-comprehension.html"><b>📖 Lire et comprendre · 30 questions</b><span>Récit et dossier sur le sommeil · 7 petites séances avec correction</span></a>
+</details>
 
-<h2 class="sc" style="color:#c0392b">🔬 Sciences</h2>
+<details class="sc" name="m">
+<summary>🔬 Sciences<small>1</small></summary>
 <a class="card sc" href="sciences-ce1d.html"><b>🧪 Entraînement CE1D – 50 questions</b><span>Mélanges, chaînes alimentaires, eau douce, forces, pression</span></a>
+</details>
 
-<h2 class="ma" style="color:#0f7c8c">📐 Mathématiques</h2>
+<details class="ma" name="m">
+<summary>📐 Mathématiques<small>1</small></summary>
 <a class="card ma" href="maths-ce1d-50.html"><b>📐 CE1D – 50 questions</b><span>Calcul, équations, angles · justifications guidées</span></a>
+</details>
 
-<h2 class="nl" style="color:#c98a1b">🇳🇱 Nederlands</h2>
+<details class="nl" name="m">
+<summary>🇳🇱 Nederlands<small>2</small></summary>
 <a class="card nl" href="nl-koffer.html"><b>🧳 Mijn koffer klaarmaken</b><span>Woordenschat · Les 2</span></a>
 <a class="card nl" href="nl-voltooid-deelwoord.html"><b>✏️ Het voltooid deelwoord</b><span>Oefeningen</span></a>
+</details>
+
 </div>
 </body>
 </html>
