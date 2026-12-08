@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entraînement de français</title>
+<meta name="google" content="notranslate">
+<style>
+/* une question par écran, petites séances, texte consultable */
+:root{--bg:#f3f6f8;--card:#fff;--ink:#17252f;--soft:#52646f;--line:#cfdae0;--acc:#0b6e75;--accink:#fff;--good:#1d7a3a;--bad:#a8431c;--tint:#e3f1f1;--f:"Atkinson Hyperlegible",Verdana,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101a20;--card:#18252d;--ink:#e8eff2;--soft:#a5b6bf;--line:#324650;--acc:#5cc6c9;--accink:#06282a;--good:#74d393;--bad:#f09a73;--tint:#17343a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101a20;--card:#18252d;--ink:#e8eff2;--soft:#a5b6bf;--line:#324650;--acc:#5cc6c9;--accink:#06282a;--good:#74d393;--bad:#f09a73;--tint:#17343a}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--f)}
+main{max-width:38rem;margin:auto;padding:16px}
+h1{font-size:1.5rem;margin:.4em 0}h2{font-size:1.1rem}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--accink);font-weight:700}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+</head>
+<body>
+<main>
+<style>
+.list{display:flex;flex-direction:column;gap:10px}.list button{display:flex;justify-content:space-between;gap:10px;text-align:left}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.f{display:block;margin:12px 0}input[type=text],textarea,select{width:100%;box-sizing:border-box;background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:8px}
+.opt{display:flex;gap:10px;margin:10px 0;align-items:flex-start}.opt input{width:20px;height:20px;margin-top:5px}
+.corr{background:var(--tint);border-radius:10px;padding:12px;margin-top:12px;white-space:pre-line}
+.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+details{background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:10px 14px}summary{cursor:pointer;font-weight:700}
+.txt{max-height:55vh;overflow:auto}.txt p{margin:.7em 0}
+</style>
+<div id="app"><h1>Entraînement de français</h1><p>Chargement…</p></div>
+</main>
+
+<template id="story"><h2>Le banc du quai 3</h2>
+<p><b>§1</b> Depuis la rentrée, Hugo prenait chaque matin le train de 7 h 12. Sa famille avait quitté Arlon au mois d'août pour s'installer à Namur, et le garçon de treize ans n'y connaissait encore personne. Chaque jour, il attendait sur le même banc vert du quai 3, la capuche rabattue sur les yeux et les écouteurs vissés dans les oreilles, même quand aucune musique n'en sortait. Ainsi, personne ne lui adressait la parole.</p>
+<p><b>§2</b> Personne, sauf le vieil homme. Il était toujours là avant lui, droit comme un piquet, un sac de graines posé sur les genoux. Il portait une casquette bleu marine qui avait connu des jours meilleurs et lançait des miettes aux pigeons avec une régularité d'horloge.<br>— Le monsieur au parapluie, là-bas, murmura-t-il un matin sans tourner la tête. Il va rater son train. Il regarde l'écran des départs au lieu de regarder les quais.<br>Hugo retira un écouteur, par politesse plus que par curiosité. Trente secondes plus tard, l'homme au parapluie s'élança vers l'escalier en jurant : son train partait du quai d'en face.</p>
+<p><b>§3</b> — Comment vous saviez ? demanda Hugo.<br>— Quarante ans de chemin de fer, mon garçon. J'étais contrôleur. On apprend à lire les gens comme on lit un horaire.<br>Il s'appelait Albert Delvaux. Il ne prenait jamais le train ; il venait seulement « pour l'ambiance », disait-il en clignant de l'œil.</p>
+<p><b>§4</b> À partir de ce jour, le banc devint une sorte de salle de classe. Albert lui apprenait à observer : la dame pressée qui serre son téléphone comme une bouée, l'étudiant qui relit ses notes en remuant les lèvres, les amoureux qui ne regardent même pas l'heure. Hugo découvrit qu'il était doué pour ce jeu. Pour la première fois depuis le déménagement, il avait hâte d'arriver à la gare.</p>
+<p><b>§5</b> À l'école, en revanche, rien n'avait changé. Dans la classe de 2e B, Yanis menait la danse. Grand, sûr de lui, il avait toujours une réplique prête pour faire rire les autres. Hugo était devenu sa cible préférée.<br>— Eh, l'Ardennais ! Tu as trouvé ta place ou tu cherches encore ta forêt ?<br>La classe riait. Hugo baissait la tête et comptait les carreaux de son cahier jusqu'à ce que le silence revienne.</p>
+<p><b>§6</b> Un matin de novembre, il en parla à Albert. Le vieil homme écouta sans l'interrompre, puis jeta une dernière poignée de graines.<br>— Tu sais ce que je faisais quand un voyageur m'insultait parce que le train avait du retard ? Je le regardais vraiment. Neuf fois sur dix, ce n'était pas à moi qu'il en voulait. Il avait peur de rater un rendez-vous, il était fatigué, il avait du chagrin... Les gens qui crient le plus fort ont souvent quelque chose à cacher.<br>— Yanis n'a rien à cacher. Il a tout pour lui.<br>— Personne n'a tout pour lui, répondit Albert. Observe-le. Comme sur le quai.</p>
+<p><b>§7</b> Hugo observa. Il remarqua que Yanis riait plus fort quand le professeur rendait les interrogations. Qu'il rangeait sa feuille très vite, face cachée. Qu'il regardait souvent son téléphone, comme on attend une nouvelle qui ne vient pas.</p>
+<p><b>§8</b> Puis, un lundi, le banc resta vide. Le mardi aussi. Le mercredi, Hugo n'y tint plus : il traversa le hall jusqu'au guichet et demanda, d'une voix qui tremblait un peu, si quelqu'un connaissait un ancien contrôleur nommé Delvaux. La guichetière leva les yeux de son écran.<br>— Albert ? Tout le monde connaît Albert ! Il est à l'hôpital depuis vendredi, une mauvaise chute. Son petit-fils est passé ce matin chercher son sac de graines... Tenez, le voilà justement.</p>
+<p><b>§9</b> Hugo se retourna. Près des distributeurs de billets, un sac de graines à la main, se tenait Yanis.<br>Pendant un long moment, aucun des deux ne sut quoi dire. Ce fut Yanis qui parla le premier, d'une voix que Hugo ne lui connaissait pas, sans aucune trace de moquerie.<br>— C'est toi, le garçon du quai 3 ? Mon grand-père parle tout le temps de toi. Il dit que tu as l'œil.</p>
+<p><b>§10</b> Ils sortirent ensemble de la gare. En marchant, Yanis expliqua que son grand-père s'était occupé de lui pendant des années, quand ses parents travaillaient en Allemagne, et que, depuis la chute, il ne dormait presque plus. Hugo comprit alors pourquoi il guettait son téléphone en classe.<br>— Tu veux venir avec moi à l'hôpital, samedi ? demanda Yanis en fixant ses chaussures. Ça lui ferait plaisir.<br>— D'accord, répondit Hugo.</p>
+<p><b>§11</b> Le samedi suivant, Albert les accueillit avec un sourire immense, un plâtre au bras gauche.<br>— Eh bien ! s'exclama-t-il. Je savais que vous finiriez par vous rencontrer. Il fallait juste que je descende du quai.</p>
+<p><b>§12</b> En décembre, Albert retrouva son banc, avec une canne en plus et une casquette neuve que les deux garçons lui avaient offerte. Hugo, lui, avait rangé ses écouteurs au fond de son sac. Et quand quelqu'un, en classe, l'appelait encore « l'Ardennais », c'était Yanis, et cela sonnait désormais comme un surnom d'ami.</p></template>
+
+<template id="dossier"><h2>Dormir, un défi pour les ados ?</h2>
+<h2>Document A : Les ados, des « lève-tard » malgré eux</h2>
+<p><i>Le soir, impossible de fermer l'œil ; le matin, impossible de quitter son lit. Beaucoup d'adolescents vivent ce décalage. Ce n'est pas (seulement) de la paresse : leur corps change.</i></p>
+<p><b>Une horloge qui se décale</b><br>Notre cerveau possède une sorte d'horloge interne qui règle les moments où nous avons sommeil. Le soir, il fabrique la <b>mélatonine</b>, une hormone qui prépare le corps à s'endormir. Chez l'enfant, cette hormone arrive tôt dans la soirée. À l'adolescence, en revanche, elle est produite plus tard, parfois une à deux heures plus tard. Un jeune de 14 ans n'a donc souvent pas sommeil avant 23 heures, même s'il est fatigué.</p>
+<p><b>Les écrans, un réveil supplémentaire</b><br>À ce décalage naturel s'ajoutent les écrans. La lumière bleue des smartphones et des tablettes fait croire au cerveau qu'il fait encore jour : la mélatonine tarde encore davantage. De plus, les vidéos, les jeux et les messages excitent l'esprit au lieu de le calmer.</p>
+<p><b>Des nuits trop courtes</b><br>Pourtant, le réveil sonne toujours aussi tôt pour aller à l'école. Résultat : beaucoup d'adolescents accumulent une « dette de sommeil ». Les conséquences sont nombreuses : difficultés de concentration, mauvaise humeur, baisse des résultats scolaires, mais aussi risque plus élevé d'accidents, par exemple à vélo.<br>Pour cette raison, certaines écoles, dans plusieurs pays, ont essayé de commencer les cours plus tard le matin. Les élèves y dorment un peu plus et se disent moins fatigués en classe.</p>
+<h2>Document B : Tableau et enquête</h2>
+<p><b>Sommeil conseillé par nuit</b><br>6 à 12 ans : 9 à 12 heures<br>13 à 18 ans : 8 à 10 heures<br>Adultes : 7 à 9 heures</p>
+<p><b>Enquête : 120 élèves de 2e secondaire</b> (chiffres imaginés)<br><i>Heures de sommeil une nuit d'école</i><br>Moins de 7 h : 28 %<br>De 7 à 8 h : 41 %<br>De 8 à 9 h : 23 %<br>Plus de 9 h : 8 %<br><i>Écran au lit avant de dormir</i><br>Presque tous les soirs : 74 %<br>Parfois : 18 %<br>Jamais : 8 %</p>
+<h2>Document C : Six conseils pour mieux dormir</h2>
+<p>1. Couche-toi et lève-toi à des heures régulières, même le week-end.<br>2. Éteins les écrans au moins une heure avant d'aller au lit.<br>3. Laisse ton téléphone en dehors de ta chambre : les notifications réveillent ton cerveau, même quand tu crois les ignorer.<br>4. Évite les boissons qui contiennent de la caféine (cola, boissons énergisantes) après 16 heures.<br>5. Fais du sport dans la journée, mais pas juste avant de te coucher.<br>6. Si tu es fatigué l'après-midi, une courte sieste de 20 minutes maximum peut t'aider. Plus longue, elle t'empêchera de dormir le soir.</p>
+<h2>Document D : Témoignage</h2>
+<p><b>Léa, 14 ans :</b> « L'an dernier, je regardais des vidéos jusqu'à minuit et je m'endormais en classe. Ma prof de sciences nous a parlé de la mélatonine, et j'ai décidé de tester. Maintenant, mon téléphone se recharge dans la cuisine et je lis un roman au lit. Je me couche vers 22 h 15, même le samedi, et je me réveille à 6 h 45. Au début, c'était dur, mais aujourd'hui je suis beaucoup moins de mauvaise humeur le matin ! »</p></template>
+
+<script>
+// champs : t texte court, a texte long, s liste (o options, k réponse), r choix unique (o, k index)
+const t=l=>({y:'t',l}), a=l=>({y:'a',l:l||'Ta réponse'}), s=(l,o,k)=>({y:'s',l,o:o.split(','),k}), r=(l,o,k)=>({y:'r',l,o,k});
+const VF='Vrai,Faux', VFN='Vrai,Faux,On ne sait pas', D='A,B,C,D', N='1,2,3,4,5,6', ADJ='timide,moqueur,observateur,serviable,rancunier,indifférent';
+const Q=[
+["Complète la fiche à l'aide du texte.",[t('Prénom et âge du héros'),t('Ville où il habitait avant la rentrée'),t('Ville où il habite maintenant'),t("Ancien métier d'Albert Delvaux")],"Hugo, 13 ans\nArlon\nNamur\nContrôleur de train"],
+["Au début du récit, Hugo cherche à s'isoler. Recopie une phrase (ou une partie de phrase) du §1 qui le prouve.",[a()],"« les écouteurs vissés dans les oreilles, même quand aucune musique n'en sortait »\nou « la capuche rabattue sur les yeux »\nou « Ainsi, personne ne lui adressait la parole. »"],
+["Le monsieur au parapluie.",[r("a) Pourquoi Hugo retire-t-il un écouteur ?",["Il est très curieux.","Il veut être poli.","Sa musique est terminée.","Il doit prendre son train."],1),a("b) Quel événement prouve qu'Albert avait raison ?")],"b) L'homme au parapluie court vers l'escalier en jurant : son train partait du quai d'en face."],
+["« On apprend à lire les gens comme on lit un horaire. » (§3)\nExplique avec tes mots ce que veut dire Albert. Que sait faire un bon contrôleur ?",[a()],"Avec l'expérience, on peut deviner ce que les gens vont faire en observant leur comportement. Un bon contrôleur sait observer et comprendre les voyageurs."],
+["Vrai ou faux ? Justifie en recopiant un passage.",[s('Albert prend le train tous les matins.',VF,'Faux'),a('Citation'),s('Grâce à Albert, Hugo aime désormais aller à la gare.',VF,'Vrai'),a('Citation')],"1) « Il ne prenait jamais le train » (§3)\n2) « il avait hâte d'arriver à la gare » (§4)"],
+["Choisis un adjectif différent pour chaque personnage et justifie par une phrase à toi.",[s('Hugo (au début)',ADJ,'timide'),a('Pourquoi ?'),s('Yanis (au début)',ADJ,'moqueur'),a('Pourquoi ?'),s('Albert',ADJ,'observateur'),a('Pourquoi ?'),s('La guichetière',ADJ,'serviable'),a('Pourquoi ?')],"Hugo se cache sous sa capuche et ne parle à personne.\nYanis se moque d'Hugo pour faire rire la classe.\nAlbert devine ce que vont faire les voyageurs.\nLa guichetière renseigne Hugo."],
+["Au §6, Albert donne un conseil.",[a('a) Quel est ce conseil ?'),a("b) Sur quelle expérience s'appuie-t-il ?")],"a) Observer vraiment Yanis, comme les gens sur le quai.\nb) Son expérience de contrôleur : le voyageur qui l'insultait était souvent fatigué, inquiet ou triste."],
+["Au §7, Hugo observe Yanis.",[a('a) Cite deux comportements.'),a('b) Pourquoi Yanis regarde-t-il souvent son téléphone ?')],"a) Deux parmi : il rit plus fort quand le professeur rend les interrogations ; il range sa feuille face cachée ; il regarde souvent son téléphone.\nb) Son grand-père Albert est à l'hôpital : Yanis est inquiet et attend des nouvelles."],
+["« Hugo n'y tint plus » (§8) signifie…",[r('Choisis.',["Hugo ne tenait plus son sac.","Hugo était trop impatient et inquiet pour attendre.","Hugo n'avait plus envie de voir Albert.","Hugo était trop fatigué pour rester debout."],1)],""],
+["Numérote les événements de 1 à 6 dans l'ordre de l'histoire.",[s('Hugo rencontre Yanis près des distributeurs.',N,'4'),s("Albert devine qu'un voyageur va rater son train.",N,'1'),s('Les deux garçons rendent visite à Albert.',N,'5'),s('Hugo parle des moqueries à Albert.',N,'2'),s('Albert retrouve son banc.',N,'6'),s('Hugo constate que le banc est vide.',N,'3')],""],
+["« Ce fut Yanis qui parla le premier, d'une voix que Hugo ne lui connaissait pas » (§9)\nQu'est-ce qui a changé chez Yanis ? Pourquoi ?",[a()],"Il ne se moque plus, il parle sincèrement. Il n'est plus devant la classe, il est inquiet pour son grand-père et découvre qu'Hugo est le garçon dont Albert parle."],
+["« Il fallait juste que je descende du quai. » (§11)\nComment l'absence d'Albert a-t-elle rapproché les garçons ?",[a()],"Comme Albert n'était plus sur son banc, Hugo est parti à sa recherche et a rencontré Yanis à la gare."],
+["Donne deux raisons pour lesquelles le banc est important.",[a('Ce banc est important car…'),a('Ce banc est important aussi car…')],"C'est là qu'Hugo rencontre Albert et apprend à observer.\nL'histoire y commence et s'y termine : c'est le symbole de leur amitié."],
+["Qui raconte cette histoire ?",[r('Choisis.',["Hugo, avec « je ».","Albert, qui raconte ses souvenirs.","Un narrateur extérieur, avec « il ».","Yanis."],2)],""],
+["Pourquoi le surnom « l'Ardennais » n'a-t-il plus le même sens à la fin (§5 et §12) ?",[a()],"Au §5, c'est une moquerie pour humilier Hugo. Au §12, les garçons sont amis : c'est un surnom affectueux."],
+["Albert a-t-il été un bon conseiller ? Donne ton avis avec deux éléments du récit.",[a()],"Réponse personnelle. Exemple : Oui, car il a appris à Hugo à observer, et Hugo a compris que Yanis avait des soucis."],
+["Quel est le thème commun aux quatre documents ?",[a()],"Le sommeil des adolescents."],
+["Document A : cite deux raisons pour lesquelles les ados ont du mal à s'endormir tôt.",[a('Raison 1'),a('Raison 2')],"La mélatonine est produite plus tard à l'adolescence.\nLes écrans (lumière bleue, vidéos, jeux, messages) retardent le sommeil."],
+["Qu'est-ce que la mélatonine ? Réponds avec tes mots.",[a()],"Une hormone fabriquée par le cerveau le soir, qui prépare le corps à dormir."],
+["Document A : cite deux conséquences d'un manque de sommeil.",[a('Conséquence 1'),a('Conséquence 2')],"Deux parmi : difficultés de concentration, mauvaise humeur, baisse des résultats, risque d'accidents."],
+["Tom a 13 ans. Il s'endort à 23 h et se réveille à 6 h 30. Dort-il assez ? Justifie par un calcul.",[a()],"De 23 h à 6 h 30 : 7 h 30. Il faut 8 à 10 heures. Tom ne dort pas assez."],
+["Document B, enquête.",[t('a) Pourcentage des élèves qui dorment moins de 8 heures'),a('b) Respectent-ils la durée conseillée ? Justifie.')],"a) 28 % + 41 % = 69 %\nb) Non : à leur âge, il faut au moins 8 heures."],
+["Quel document faut-il consulter ?",[s("Combien d'heures doit dormir un adulte ?",D,'B'),s("Que fait Léa avant de s'endormir ?",D,'D'),s('Combien de temps peut durer une sieste ?',D,'C'),s('Pourquoi la lumière des écrans retarde-t-elle le sommeil ?',D,'A'),s("Combien d'élèves utilisent un écran au lit ?",D,'B'),s('Quelle solution certaines écoles ont-elles essayée ?',D,'A')],""],
+["Le document C.",[r("a) C'est surtout un texte…",["narratif","injonctif (conseils ou consignes)","argumentatif","poétique"],1),a('b) Donne un indice de langue qui le prouve.')],"b) Les verbes à l'impératif : « Couche-toi », « Éteins », « Évite »…"],
+["Pourquoi laisser son téléphone hors de la chambre ?",[a("D'après le document C"),a("Une autre raison d'après le document A")],"C : les notifications réveillent le cerveau.\nA : la lumière bleue retarde la mélatonine (ou les vidéos et messages excitent l'esprit)."],
+["Document D : relève deux conseils du document C que Léa applique (avec leur numéro).",[a('Premier conseil'),a('Deuxième conseil')],"Deux parmi : n° 3 (téléphone dans la cuisine), n° 1 (horaires réguliers), n° 2 (un roman au lieu des écrans)."],
+["Vrai, faux, ou on ne sait pas ?",[s("Un adulte a besoin de plus de sommeil qu'un adolescent.",VFN,'Faux'),s('La majorité des élèves utilisent un écran au lit presque tous les soirs.',VFN,'Vrai'),s('Une sieste de deux heures est conseillée.',VFN,'Faux'),s('Les filles dorment moins que les garçons.',VFN,'On ne sait pas')],""],
+["Le « chapeau » est le passage en italique sous le titre du document A. À quoi sert-il ?",[r('Choisis.',["À donner la conclusion.","À présenter le sujet et donner envie de lire.","À indiquer l'auteur.","À donner la source."],1)],""],
+["Les intertitres.",[a('a) À quoi servent les intertitres ?'),a("b) Sous quel intertitre parle-t-on des accidents à vélo ?")],"a) À organiser l'article et à retrouver vite une information.\nb) « Des nuits trop courtes »."],
+["Les écoles devraient-elles commencer plus tard ? Donne ton avis avec au moins un argument du dossier.",[a()],"Réponse personnelle. Exemple : Oui, car les ados s'endorment tard et le manque de sommeil gêne la concentration."]
+];
+const S=[["Le récit : début",1,5],["Le récit : les personnages",6,9],["Le récit : la suite",10,12],["Le récit : pour finir",13,16],["Le dossier : comprendre",17,21],["Le dossier : chercher",22,25],["Le dossier : pour finir",26,30]];
+const KEY='entr-fr-v1';let st={v:{},m:{}};try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const app=document.getElementById('app');
+const el=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+function home(){
+  const list=el('div',{className:'list'});
+  S.forEach((x,i)=>{let n=0;for(let q=x[1];q<=x[2];q++)if(st.m[q])n++;
+    list.append(el('button',{onclick:()=>show(i,x[1])},el('span',{},`${i+1}. ${x[0]}`),el('b',{},`${n}/${x[2]-x[1]+1}`)))});
+  const review=Object.keys(st.m).filter(k=>st.m[k]==='no');
+  const copy=el('button',{onclick:async()=>{const out=Q.map((q,i)=>{const v=st.v[i+1];return v&&Object.keys(v).length?`Q${i+1} : `+q[1].map((f,j)=>f.y==='r'?(f.o[v[j]]||''):(v[j]||'')).join(' | '):''}).filter(Boolean).join('\n');
+    try{await navigator.clipboard.writeText(out||'Aucune réponse');copy.textContent='Réponses copiées'}catch(e){app.append(el('textarea',{rows:10,value:out}))}}},'Copier mes réponses');
+  app.replaceChildren(el('a',{href:'index.html',style:'color:var(--acc)'},'← Accueil'),el('h1',{},'Entraînement de français'),el('p',{},'Une séance à la fois. Après chaque séance, fais une pause de 5 minutes.'),list,
+    el('p',{},review.length?'À revoir : questions '+review.join(', '):''),copy);
+  scrollTo(0,0);
+}
+function show(si,n){
+  const [name,from,to]=S[si],[title,fields,corr]=Q[n-1],v=st.v[n]||(st.v[n]={});
+  const text=el('details',{},el('summary',{},n<17?'Voir le récit':'Voir les documents'),el('div',{className:'txt'},document.getElementById(n<17?'story':'dossier').content.cloneNode(true)));
+  const card=el('div',{className:'card'},el('p',{style:'white-space:pre-line;font-weight:700;margin-top:0'},title));
+  const marks=[];
+  fields.forEach((f,j)=>{
+    const id=`q${n}-${j}`,set=x=>{v[j]=x;save()},mark=el('div',{});
+    if(f.y==='r'){card.append(el('p',{},f.l));f.o.forEach((o,k)=>{const i=el('input',{type:'radio',name:id,id:id+'-'+k,checked:v[j]===k,onchange:()=>set(k)});card.append(el('label',{className:'opt'},i,el('span',{},o)))})}
+    else{let i;
+      if(f.y==='s'){i=el('select',{id},el('option',{value:''},'Choisis…'),...f.o.map(o=>el('option',{value:o},o)));i.value=v[j]||'';i.onchange=()=>set(i.value)}
+      else{i=f.y==='t'?el('input',{type:'text',id}):el('textarea',{id,rows:3});i.value=v[j]||'';i.oninput=()=>set(i.value)}
+      card.append(el('label',{className:'f'},f.l,i))}
+    card.append(mark);
+    if(f.k!==undefined)marks.push(()=>{const ok=v[j]===f.k;mark.className=ok?'ok':'no';mark.textContent=ok?'✓ Juste':'✗ Bonne réponse : '+(f.y==='r'?f.o[f.k]:f.k);return ok});
+  });
+  const result=el('div',{});
+  const go=m=>{st.m[n]=m;save();n<to?show(si,n+1):home()};
+  const check=el('button',{className:'p',onclick:()=>{
+    const all=marks.map(f=>f()).every(Boolean);
+    result.replaceChildren();
+    if(corr){result.append(el('div',{className:'corr'},corr),el('p',{},'Compare avec ta réponse.'),el('div',{className:'row'},el('button',{onclick:()=>go('no')},'À revoir'),el('button',{className:'p',onclick:()=>go(all?'ok':'no')},"J'ai réussi")))}
+    else result.append(el('p',{},el('button',{className:'p',onclick:()=>go(all?'ok':'no')},'Continuer')));
+  }},'Vérifier');
+  card.append(check,result);
+  app.replaceChildren(el('div',{className:'row'},el('button',{onclick:home},'← Séances'),el('span',{},`${name} · ${n-from+1}/${to-from+1}`)),el('p',{},'Question '+n),text,card);
+  scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>
