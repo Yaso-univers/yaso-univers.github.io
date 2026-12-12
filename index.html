@@ -25,6 +25,7 @@ summary::after{content:"▾";margin-left:12px;color:var(--c)}
 details[open] summary{background:var(--c);color:#fff}
 details[open] summary small,details[open] summary::after{color:#fff}
 details a.card{margin-left:12px}
+details.more summary{font-size:18px;padding:12px 16px;background:#eef2fb;color:#1f2a37}details.more[open] summary{background:var(--c);color:#fff}details.more summary::after{color:#2f6fed}details.more[open] summary::after{color:#fff}
 </style>
 </head>
 <body>
@@ -33,11 +34,13 @@ details a.card{margin-left:12px}
 <p class="sub">Touche une matière pour voir les exercices.</p>
 
 <details class="hi" name="m">
-<summary>📜 Histoire<small>4</small></summary>
+<summary>📜 Histoire<small>1</small></summary>
 <a class="card hi" href="histoire-examen.html"><b>🎓 Objectif examen</b><span>Plan, cartes mentales, méthode savoir-faire, examen blanc</span></a>
 <a class="card hi" href="histoire-examen-imprimer.pdf"><b>🖨️ Examen – version à imprimer</b><span>PDF A4 · corrigé à la fin</span></a>
+<details class="hi more" name="m2"><summary>➕ Plus d’exercices d’Histoire</summary>
 <a class="card hi" href="histoire-enquete5.html"><b>📚 Enquête 5 – chapitre complet</b><span>Quiz, schémas à compléter, 12 mois, textes à trous, vocabulaire</span></a>
 <a class="card hi" href="histoire-enquete5-partie.html"><b>🎯 Enquête 5 – Partie</b><span>Alimentation, rendements, classes sociales</span></a>
+</details>
 </details>
 
 <details class="ge" name="m">
