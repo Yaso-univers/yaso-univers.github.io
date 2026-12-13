@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>🇳🇱 Écrire : mes vacances</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1ea;color:#1f2a37;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:19px;line-height:1.45}
+.wrap{max-width:640px;margin:0 auto;padding:12px 14px 100px}
+a.back{font-weight:700;color:#2f6fed;text-decoration:none;font-size:17px}
+h1{font-size:23px;margin:8px 0}
+.prog{height:12px;background:#e5ddcc;border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:#c98a1b}
+.n{color:#5a6a57;font-size:15px;margin:4px 0 10px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 8px #0002;border-left:10px solid #c98a1b;margin-bottom:12px}
+h2{font-size:21px;margin:0 0 10px}
+.ph{background:#fff6e5;border-radius:12px;padding:8px 12px;margin:8px 0}.ph b{display:block}.ph span{color:#5a6a57;font-size:16px}
+button{font:inherit;cursor:pointer;color:inherit}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8cfbc;border-radius:14px;padding:13px 14px;margin:9px 0}
+.tile{background:#fff;border:2px solid #c98a1b;border-radius:12px;padding:9px 13px;margin:4px;font-weight:600}
+.tile:disabled{opacity:.25}
+.line{min-height:58px;border-bottom:3px dashed #c98a1b;margin-bottom:12px;padding-bottom:4px}
+.ok{background:#e8f6ee!important;border-color:#1f8a4c!important}.bad{background:#fdecea!important;border-color:#c0392b!important}
+.fb{border-radius:12px;padding:10px 12px;margin-top:10px;border:2px solid}
+.go{border:0;background:#1d3557;color:#fff;border-radius:14px;padding:14px;width:100%;font-weight:800;margin-top:10px}
+.go.s{background:#ece6d8;color:#1d3557}
+img{width:100%;border-radius:12px}
+input,textarea{font:inherit;width:100%;padding:11px;border:2px solid #d8cfbc;border-radius:12px;margin:5px 0}
+.chip{background:#fff;border:2px solid #d8cfbc;border-radius:12px;padding:8px 11px;margin:4px;text-align:left;font-size:17px}
+.chip.on{background:#1d3557;color:#fff;border-color:#1d3557}
+pre{white-space:pre-wrap;font:inherit;background:#fff6e5;border-radius:12px;padding:12px}
+</style>
+</head>
+<body><div class="wrap">
+<a class="back" href="index.html">← Menu</a>
+<h1>🇳🇱 Écrire : mes vacances</h1>
+<div class="prog"><i id="bar"></i></div><div class="n" id="n"></div>
+<div id="m"></div>
+</div>
+<script>
+const IMG="";
+const S=[{"t": "info", "h": "🗺️ Le plan de la lettre", "html": "<p>👋 Saluer<br>❓ Prendre des nouvelles<br>📣 Annoncer le sujet<br>🚴 Au moins <b>5 activités<\/b><br>😀 Ton avis + ☀️ la météo<br>🙋 Une question à ton ami<br>📅 Un projet<br>✉️ Dire au revoir<\/p>", "ph": []}, {"t": "info", "h": "👋 Saluer", "html": "", "ph": [["Hallo / Dag / Goedendag", "Salut, bonjour"], ["Beste Reda / Geachte Reda", "Cher Reda (Geachte = très poli)"], ["Alles goed? / Hoe gaat het met jou?", "Ça va ? / Comment vas-tu ? (u = vous)"]]}, {"t": "qcm", "h": "👋 Saluer", "q": "Tu écris à ton ami Reda. Tu commences par :", "o": ["Beste Reda,", "Tot ziens Reda,", "Met vriendelijke groeten,"], "w": "<b>Beste<\/b> = cher. Les deux autres servent à la fin."}, {"t": "order", "h": "❓ Des nouvelles", "q": "Comment vas-tu ?", "a": "Hoe gaat het met jou?", "w": "On commence par Hoe gaat …"}, {"t": "info", "h": "📣 Annoncer", "html": "", "ph": [["Ik ga over mijn vakantie spreken.", "Je vais parler de mes vacances."], ["Ik zal over mijn vakantie praten.", "Je parlerai de mes vacances."]]}, {"t": "order", "h": "📣 Annoncer", "q": "Je vais parler de mes vacances.", "a": "Ik ga over mijn vakantie spreken.", "w": "Le 2e verbe (spreken) va à la fin."}, {"t": "info", "h": "🔄 Attention : inversion", "html": "<p>Phrase normale :<\/p><div class=\"ph\"><b>Ik <u>heb<\/u> veel activiteiten gedaan.<\/b><\/div><p>Si la phrase commence par autre chose que le sujet : <b>verbe, puis sujet<\/b>.<\/p><div class=\"ph\"><b>Tijdens de vakantie <u>heb ik<\/u> veel activiteiten gedaan.<\/b><\/div>", "ph": []}, {"t": "order", "h": "🔄 Inversion", "q": "Pendant les vacances, j’ai fait beaucoup d’activités.", "a": "Tijdens de vakantie heb ik veel activiteiten gedaan.", "w": "Après « Tijdens de vakantie » : heb ik."}, {"t": "qcm", "h": "🤔 Je justifie", "q": "Pourquoi écrit-on « heb ik » et pas « ik heb » ?", "o": ["Parce que la phrase commence par autre chose que le sujet.", "Parce que c’est une question.", "Parce que la phrase est au passé."], "w": "Début ≠ sujet ➜ inversion."}, {"t": "info", "h": "🚴 Mes activités", "html": "", "ph": [["Ik heb gezwommen.", "J’ai nagé."], ["Ik heb gefietst.", "J’ai fait du vélo."], ["Ik heb gewandeld.", "Je me suis promené."], ["Ik heb voetbal gespeeld.", "J’ai joué au foot."], ["Ik heb een museum bezocht.", "J’ai visité un musée."], ["Ik heb een boek gelezen.", "J’ai lu un livre."]]}, {"t": "order", "h": "🚴 Activités", "q": "J’ai joué au foot.", "a": "Ik heb voetbal gespeeld.", "w": "Le participe passé va à la fin."}, {"t": "order", "h": "🚴 Activités", "q": "Pendant les vacances, j’ai nagé.", "a": "Tijdens de vakantie heb ik gezwommen.", "w": "heb ik … participe à la fin."}, {"t": "info", "h": "😀 Avis et ☀️ météo", "html": "", "ph": [["Het was heel leuk / tof.", "C’était très chouette."], ["Het was niet leuk.", "Ce n’était pas chouette."], ["Het was warm / zonnig.", "Il faisait chaud / ensoleillé."], ["Het was koud / fris.", "Il faisait froid / frais."]]}, {"t": "qcm", "h": "☀️ Météo", "q": "Il faisait froid. ➜", "o": ["Het was koud.", "Het was warm.", "Het was leuk."], "w": "koud = froid."}, {"t": "info", "h": "🙋 Question, projet, fin", "html": "", "ph": [["En jij, wat heb je tijdens de vakantie gedaan?", "Et toi, qu’as-tu fait pendant les vacances ?"], ["Volgende vakantie gaan we activiteiten samen organiseren. Wil je?", "Aux prochaines vacances, on organise des activités ensemble. Tu veux ?"], ["Ik wacht op je antwoord.", "J’attends ta réponse."], ["Met vriendelijke groeten. / Tot ziens.", "Cordialement. / À bientôt."], ["na, daarna, straks, dan", "après, ensuite, tout à l’heure, puis"]]}, {"t": "order", "h": "🙋 Question", "q": "Et toi, qu’as-tu fait pendant les vacances ?", "a": "En jij, wat heb je tijdens de vakantie gedaan?", "w": "En jij, wat heb je … gedaan?"}, {"t": "order", "h": "📅 Projet", "q": "Aux prochaines vacances, on organise des activités ensemble.", "a": "Volgende vakantie gaan we activiteiten samen organiseren.", "w": "Inversion : gaan we. organiseren à la fin.", "alt": ["Volgende vakantie gaan we samen activiteiten organiseren."]}, {"t": "order", "h": "✉️ Fin", "q": "J’attends ta réponse.", "a": "Ik wacht op je antwoord.", "w": "wachten op = attendre."}, {"t": "letter", "h": "✍️ J’écris ma lettre", "acts": [["Ik heb gezwommen", "nager", "heb ik gezwommen"], ["Ik heb gefietst", "vélo", "heb ik gefietst"], ["Ik heb gewandeld", "se promener", "heb ik gewandeld"], ["Ik heb voetbal gespeeld", "foot", "heb ik voetbal gespeeld"], ["Ik heb een museum bezocht", "musée", "heb ik een museum bezocht"], ["Ik heb een boek gelezen", "lire", "heb ik een boek gelezen"], ["Ik heb naar muziek geluisterd", "musique", "heb ik naar muziek geluisterd"], ["Ik heb gekookt", "cuisiner", "heb ik gekookt"]]}];
+let i=0,good=0,total=0;
+const M=document.getElementById('m');
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.innerHTML=x;return e};
+const mix=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const btn=(t,c,f)=>{const b=h('button',c,t);b.type='button';b.onclick=f;return b};
+function next(){i++;show()}
+function fb(card,ok,why){const f=h('div','fb '+(ok?'ok':'bad'),(ok?'✅ Goed zo ! ':'❌ ')+why);card.append(f,btn('Suivant ➜','go',next));f.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function show(){
+ M.innerHTML='';window.scrollTo(0,0);
+ document.getElementById('bar').style.width=(100*i/S.length)+'%';
+ document.getElementById('n').textContent=i<S.length?'Étape '+(i+1)+' sur '+S.length:'Terminé';
+ const c=h('div','card');M.append(c);
+ if(i>=S.length){c.append(h('h2',0,'🎉 Bravo Yaso !'),h('p',0,'Juste du premier coup : <b>'+good+' / '+total+'</b>'),btn('🔁 Recommencer','go s',()=>{i=good=total=0;show()}));return}
+ const s=S[i];
+ c.append(h('h2',0,s.h));
+ if(s.img){const im=h('img');im.src=IMG;im.alt='Dessin de la classe';c.append(im)}
+ if(s.t==='info'){if(s.html)c.append(h('div',0,s.html));(s.ph||[]).forEach(p=>c.append(h('div','ph','<b>'+p[0]+'</b><span>'+p[1]+'</span>')));c.append(btn('J’ai lu ➜','go',next))}
+ if(s.t==='qcm'){total++;if(s.q)c.append(h('p',0,s.q));let done=false;const list=mix(s.o.map((x,k)=>k));
+  list.forEach(k=>{const b=btn(s.o[k],'opt',()=>{if(done)return;done=true;const ok=k===0;if(ok)good++;b.classList.add(ok?'ok':'bad');if(!ok)c.querySelectorAll('.opt')[list.indexOf(0)].classList.add('ok');fb(c,ok,s.w)});c.append(b)})}
+ if(s.t==='order'){total++;c.append(h('p',0,s.q),h('p','n','Touche les mots dans le bon ordre.'));
+  const words=s.a.split(' ');const line=h('div','line'),bank=h('div');let tries=0,picked=[];
+  let sh=words.map((w,k)=>[w,k]);do{sh=mix(sh)}while(words.length>1&&sh.map(x=>x[0]).join(' ')===s.a);
+  const out=h('div');
+  sh.forEach(([w])=>{const b=btn(w,'tile',()=>{b.disabled=true;const t=btn(w,'tile',()=>{t.remove();b.disabled=false;picked.splice(picked.indexOf(t),1);out.innerHTML=''});picked.push(t);line.append(t);out.innerHTML='';
+     if(picked.length===words.length){const got=picked.map(x=>x.textContent).join(' ');const ok=got===s.a||(s.alt||[]).includes(got);tries++;
+       if(ok){if(tries===1)good++;line.querySelectorAll('.tile').forEach(x=>{x.disabled=true;x.classList.add('ok')});fb(c,true,s.w)}
+       else{out.append(h('div','fb bad','❌ Pas encore. Indice : '+s.w),btn('Effacer et réessayer','go s',()=>{picked=[];line.innerHTML='';out.innerHTML='';bank.querySelectorAll('button').forEach(x=>x.disabled=false)}),btn('Voir la réponse','go s',()=>{out.innerHTML='';fb(c,false,'Réponse : <b>'+s.a+'</b>')}))}}});bank.append(b)});
+  c.append(line,bank,out)}
+ if(s.t==='letter')letter(c,s);
+}
+function letter(c,s){
+ const sel={};const field=(label,key,opts)=>{c.append(h('p',0,'<b>'+label+'</b>'));const box=h('div');opts.forEach(o=>{const b=btn(o,'chip',()=>{box.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');sel[key]=o});box.append(b)});c.append(box)};
+ c.append(h('p',0,'<b>Prénom de ton ami(e)</b>'));const name=h('input');name.value='Reda';c.append(name);
+ field('1. Saluer','a',['Hallo','Dag','Beste']);
+ field('2. Prendre des nouvelles','b',['Alles goed?','Hoe gaat het met jou?']);
+ field('3. Annoncer','c',['Ik ga over mijn vakantie spreken.','Ik zal over mijn vakantie praten.']);
+ c.append(h('p',0,'<b>4. Tes activités : choisis au moins 5</b> <span id="cnt">(0)</span>'));
+ const acts=s.acts,on=new Set();acts.forEach((a,k)=>{const b=btn(a[0]+'<br><small>'+a[1]+'</small>','chip',()=>{on.has(k)?on.delete(k):on.add(k);b.classList.toggle('on');c.querySelector('#cnt').textContent='('+on.size+')'});c.append(b)});
+ field('5. Ton avis','d',['Het was heel leuk.','Het was tof.','Het was niet leuk.']);
+ field('6. La météo','e',['Het was warm en zonnig.','Het was koud.','Het was fris.']);
+ c.append(h('p',0,'La question, le projet et la fin : <b>écris-les toi-même</b>.'));
+ const q=h('input');q.placeholder='7. Et toi, qu’as-tu fait ?';const p=h('input');p.placeholder='8. Prochaines vacances : ensemble ?';const e=h('input');e.placeholder='9. J’attends ta réponse';[q,p,e].forEach(x=>{x.autocapitalize='sentences';x.spellcheck=false;c.append(x)});
+ const out=h('div');
+ c.append(btn('✉️ Voir ma lettre','go',()=>{out.innerHTML='';
+  const miss=[];if(!'abcde'.split('').every(k=>sel[k]))miss.push('un choix aux points 1, 2, 3, 5 et 6');if(on.size<5)miss.push('5 activités');if(!q.value.trim()||!p.value.trim()||!e.value.trim())miss.push('les phrases 7, 8 et 9');
+  if(miss.length){out.append(h('div','fb bad','Il manque : '+miss.join(' ; ')+'.'));return}
+  const list=[...on].map((k,n)=>n===0?'Tijdens de vakantie '+acts[k][2]+'.':acts[k][0]+'.');
+  const txt=sel.a+' '+name.value+',\n\n'+sel.b+'\n'+sel.c+'\n'+list.join('\n')+'\n'+sel.d+' '+sel.e+'\n\n'+q.value+'\n'+p.value+'\n'+e.value+'\n\nMet vriendelijke groeten,\nYacine';
+  const pre=h('pre');pre.textContent=txt;out.append(pre,h('div','ph','<b>Vérifie tes phrases 7, 8, 9 :</b><span>En jij, wat heb je tijdens de vakantie gedaan?<br>Volgende vakantie gaan we activiteiten samen organiseren. Wil je?<br>Ik wacht op je antwoord.</span>'),h('p',0,'✍️ Maintenant : recopie ta lettre sur une feuille.'),btn('Terminer ➜','go s',next));out.scrollIntoView({behavior:'smooth'})}),out)
+}
+show();
+</script>
+</body></html>
