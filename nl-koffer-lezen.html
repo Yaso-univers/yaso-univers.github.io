@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>🇳🇱 Lire : ma valise</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1ea;color:#1f2a37;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:19px;line-height:1.45}
+.wrap{max-width:640px;margin:0 auto;padding:12px 14px 100px}
+a.back{font-weight:700;color:#2f6fed;text-decoration:none;font-size:17px}
+h1{font-size:23px;margin:8px 0}
+.prog{height:12px;background:#e5ddcc;border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:#c98a1b}
+.n{color:#5a6a57;font-size:15px;margin:4px 0 10px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 8px #0002;border-left:10px solid #c98a1b;margin-bottom:12px}
+h2{font-size:21px;margin:0 0 10px}
+.ph{background:#fff6e5;border-radius:12px;padding:8px 12px;margin:8px 0}.ph b{display:block}.ph span{color:#5a6a57;font-size:16px}
+button{font:inherit;cursor:pointer;color:inherit}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8cfbc;border-radius:14px;padding:13px 14px;margin:9px 0}
+.tile{background:#fff;border:2px solid #c98a1b;border-radius:12px;padding:9px 13px;margin:4px;font-weight:600}
+.tile:disabled{opacity:.25}
+.line{min-height:58px;border-bottom:3px dashed #c98a1b;margin-bottom:12px;padding-bottom:4px}
+.ok{background:#e8f6ee!important;border-color:#1f8a4c!important}.bad{background:#fdecea!important;border-color:#c0392b!important}
+.fb{border-radius:12px;padding:10px 12px;margin-top:10px;border:2px solid}
+.go{border:0;background:#1d3557;color:#fff;border-radius:14px;padding:14px;width:100%;font-weight:800;margin-top:10px}
+.go.s{background:#ece6d8;color:#1d3557}
+img{width:100%;border-radius:12px}
+input,textarea{font:inherit;width:100%;padding:11px;border:2px solid #d8cfbc;border-radius:12px;margin:5px 0}
+.chip{background:#fff;border:2px solid #d8cfbc;border-radius:12px;padding:8px 11px;margin:4px;text-align:left;font-size:17px}
+.chip.on{background:#1d3557;color:#fff;border-color:#1d3557}
+pre{white-space:pre-wrap;font:inherit;background:#fff6e5;border-radius:12px;padding:12px}
+</style>
+</head>
+<body><div class="wrap">
+<a class="back" href="index.html">← Menu</a>
+<h1>🇳🇱 Lire : ma valise</h1>
+<div class="prog"><i id="bar"></i></div><div class="n" id="n"></div>
+<div id="m"></div>
+</div>
+<script>
+const IMG="";
+const S=[{"t": "qcm", "h": "🔤 Je lis le mot", "q": "<b>de kam<\/b>", "o": ["le peigne", "la brosse", "le savon"], "w": "<b>de kam<\/b> = le peigne."}, {"t": "qcm", "h": "🔤 Je lis le mot", "q": "<b>de tandenborstel<\/b>", "o": ["la brosse à dents", "le dentifrice", "la brosse"], "w": "<b>de tandenborstel<\/b> = la brosse à dents."}, {"t": "qcm", "h": "🔤 Je lis le mot", "q": "<b>de tandpasta<\/b>", "o": ["le dentifrice", "la brosse à dents", "le shampoing"], "w": "<b>de tandpasta<\/b> = le dentifrice."}, {"t": "qcm", "h": "🔤 Je lis le mot", "q": "<b>de zeep<\/b>", "o": ["le savon", "le gel douche", "la gourde"], "w": "<b>de zeep<\/b> = le savon."}, {"t": "qcm", "h": "🔤 Je lis le mot", "q": "<b>de badhanddoek<\/b>", "o": ["la serviette de bain", "le gant de toilette", "le sac de couchage"], "w": "<b>de badhanddoek<\/b> = la serviette de bain."}, {"t": "qcm", "h": "🔤 Je lis le mot", "q": "<b>de bankkaart<\/b>", "o": ["la carte de banque", "l’argent liquide", "la monnaie locale"], "w": "<b>de bankkaart<\/b> = la carte de banque."}, {"t": "qcm", "h": "🔤 Je lis le mot", "q": "<b>het hoofdkussen<\/b>", "o": ["l’oreiller", "le sac de couchage", "le chargeur"], "w": "<b>het hoofdkussen<\/b> = l’oreiller."}, {"t": "qcm", "h": "🔤 Je lis le mot", "q": "<b>de drinkbus<\/b>", "o": ["la gourde", "la crème solaire", "le savon"], "w": "<b>de drinkbus<\/b> = la gourde."}, {"t": "qcm", "h": "🔤 Je lis le mot", "q": "<b>de lader<\/b>", "o": ["le chargeur", "l’oreiller", "le peigne"], "w": "<b>de lader<\/b> = le chargeur."}, {"t": "qcm", "h": "🔤 Je lis le mot", "q": "<b>het middeltje tegen muggen<\/b>", "o": ["le produit antimoustique", "la crème solaire", "le dentifrice"], "w": "<b>het middeltje tegen muggen<\/b> = le produit antimoustique."}, {"t": "qcm", "h": "🔤 Je lis le mot", "q": "<b>de slaapzak<\/b>", "o": ["le sac de couchage", "l’oreiller", "la serviette de bain"], "w": "<b>de slaapzak<\/b> = le sac de couchage."}, {"t": "qcm", "h": "🔤 Je lis le mot", "q": "<b>de zonnecrème<\/b>", "o": ["la crème solaire", "le produit antimoustique", "le gel douche"], "w": "<b>de zonnecrème<\/b> = la crème solaire."}, {"t": "qcm", "h": "🧾 La liste de voyage (p. 52)", "q": "<b>de identiteitskaart<\/b>", "o": ["la carte d’identité", "la carte de banque", "le réveil de voyage"], "w": "<b>de identiteitskaart<\/b> = la carte d’identité."}, {"t": "qcm", "h": "🧾 La liste de voyage (p. 52)", "q": "<b>de rugzak<\/b>", "o": ["le sac à dos", "le sac-poubelle", "le sac de couchage"], "w": "<b>de rugzak<\/b> = le sac à dos."}, {"t": "qcm", "h": "🧾 La liste de voyage (p. 52)", "q": "<b>de regenmantel<\/b>", "o": ["l’imperméable", "le maillot", "le parapluie"], "w": "<b>de regenmantel<\/b> = l’imperméable."}, {"t": "qcm", "h": "🧾 La liste de voyage (p. 52)", "q": "<b>de paraplu<\/b>", "o": ["le parapluie", "les bottes", "les mouchoirs"], "w": "<b>de paraplu<\/b> = le parapluie."}, {"t": "qcm", "h": "🧾 La liste de voyage (p. 52)", "q": "<b>de laarzen<\/b>", "o": ["les bottes", "les chaussettes", "les robes"], "w": "<b>de laarzen<\/b> = les bottes."}, {"t": "qcm", "h": "🧾 La liste de voyage (p. 52)", "q": "<b>de zwemkledij<\/b>", "o": ["les affaires de natation", "les sous-vêtements", "les pulls"], "w": "<b>de zwemkledij<\/b> = les affaires de natation."}, {"t": "qcm", "h": "🧾 La liste de voyage (p. 52)", "q": "<b>de kousen<\/b>", "o": ["les chaussettes", "les chaussures", "les pantalons"], "w": "<b>de kousen<\/b> = les chaussettes."}, {"t": "qcm", "h": "🧾 La liste de voyage (p. 52)", "q": "<b>de zakdoeken<\/b>", "o": ["les mouchoirs", "les essuies", "les gants de toilette"], "w": "<b>de zakdoeken<\/b> = les mouchoirs."}, {"t": "qcm", "h": "✏️ Je complète", "q": "Het regent. Ik neem mijn ___ mee.", "o": ["paraplu", "zonnecrème", "slaapzak"], "w": "Le bon mot : <b>paraplu<\/b>."}, {"t": "qcm", "h": "✏️ Je complète", "q": "Ik ga kamperen. Ik slaap in mijn ___ .", "o": ["slaapzak", "drinkbus", "rugzak"], "w": "Le bon mot : <b>slaapzak<\/b>."}, {"t": "qcm", "h": "✏️ Je complète", "q": "Mijn gsm is leeg. Waar is mijn ___ ?", "o": ["lader", "kam", "zeep"], "w": "Le bon mot : <b>lader<\/b>."}, {"t": "qcm", "h": "✏️ Je complète", "q": "De zon is heel warm. Ik heb ___ nodig.", "o": ["zonnecrème", "tandpasta", "een regenmantel"], "w": "Le bon mot : <b>zonnecrème<\/b>."}, {"t": "qcm", "h": "✏️ Je complète", "q": "Ik wil mijn tanden poetsen. Ik zoek mijn ___ .", "o": ["tandenborstel", "borstel", "washandje"], "w": "Le bon mot : <b>tandenborstel<\/b>."}, {"t": "qcm", "h": "✏️ Je complète", "q": "Ik heb dorst. Er is water in mijn ___ .", "o": ["drinkbus", "vuilniszak", "toilettas"], "w": "Le bon mot : <b>drinkbus<\/b>."}, {"t": "qcm", "h": "💬 Les phrases (p. 55)", "q": "<b>Wat neem je mee?<\/b>", "o": ["Qu’emportes-tu ?", "Quand pars-tu ?", "Où vas-tu ?"], "w": "meenemen = emporter."}, {"t": "qcm", "h": "💬 Les phrases (p. 55)", "q": "<b>Mijn koffer is klaar.<\/b>", "o": ["Ma valise est prête.", "Ma valise est petite.", "Je cherche ma valise."], "w": "klaar = prêt."}, {"t": "qcm", "h": "💬 Les phrases (p. 55)", "q": "<b>Vergeet je lader niet!<\/b>", "o": ["N’oublie pas ton chargeur !", "Je n’ai pas de chargeur.", "Cherche ton chargeur !"], "w": "vergeten = oublier."}, {"t": "qcm", "h": "📖 Texte 1 · Tom", "q": "<div class=\"ph\"><b>Hallo, ik ben Tom. Ik ga kamperen. Ik neem mijn slaapzak en mijn hoofdkussen mee. Ik neem ook een lader en een drinkbus mee. Mijn kam neem ik niet mee.<\/b><\/div><p>Où va Tom ?<\/p>", "o": ["Il va camper.", "Il va à l’école.", "Il va à la piscine."], "w": "« Ik ga <b>kamperen<\/b>. »"}, {"t": "qcm", "h": "📖 Texte 1 · Tom", "q": "<div class=\"ph\"><b>Hallo, ik ben Tom. Ik ga kamperen. Ik neem mijn slaapzak en mijn hoofdkussen mee. Ik neem ook een lader en een drinkbus mee. Mijn kam neem ik niet mee.<\/b><\/div><p>Que prend-il pour dormir ?<\/p>", "o": ["un sac de couchage et un oreiller", "une serviette et un savon", "un chargeur et une gourde"], "w": "slaapzak = sac de couchage, hoofdkussen = oreiller."}, {"t": "qcm", "h": "📖 Texte 1 · Tom", "q": "<div class=\"ph\"><b>Hallo, ik ben Tom. Ik ga kamperen. Ik neem mijn slaapzak en mijn hoofdkussen mee. Ik neem ook een lader en een drinkbus mee. Mijn kam neem ik niet mee.<\/b><\/div><p>Qu’est-ce qu’il ne prend PAS ?<\/p>", "o": ["son peigne", "sa gourde", "son chargeur"], "w": "« Mijn <b>kam<\/b> neem ik <b>niet<\/b> mee. »"}, {"t": "qcm", "h": "📖 Texte 2 · Sara", "q": "<div class=\"ph\"><b>Sara gaat op vakantie naar Spanje. Het is daar warm en zonnig. Ze neemt zonnecrème mee. Er zijn veel muggen. Daarom neemt ze een middeltje tegen muggen mee. Ze heeft geen slaapzak nodig, want ze slaapt in een hotel.<\/b><\/div><p>Quel temps fait-il là-bas ?<\/p>", "o": ["chaud et ensoleillé", "froid", "frais"], "w": "« Het is daar <b>warm en zonnig<\/b>. »"}, {"t": "qcm", "h": "📖 Texte 2 · Sara", "q": "<div class=\"ph\"><b>Sara gaat op vakantie naar Spanje. Het is daar warm en zonnig. Ze neemt zonnecrème mee. Er zijn veel muggen. Daarom neemt ze een middeltje tegen muggen mee. Ze heeft geen slaapzak nodig, want ze slaapt in een hotel.<\/b><\/div><p>🤔 Pourquoi prend-elle un produit antimoustique ? Choisis la phrase qui le prouve.<\/p>", "o": ["Er zijn veel muggen.", "Het is daar warm en zonnig.", "Ze slaapt in een hotel."], "w": "<b>Daarom<\/b> = c’est pourquoi. La raison est juste avant."}, {"t": "qcm", "h": "📖 Texte 2 · Sara", "q": "<div class=\"ph\"><b>Sara gaat op vakantie naar Spanje. Het is daar warm en zonnig. Ze neemt zonnecrème mee. Er zijn veel muggen. Daarom neemt ze een middeltje tegen muggen mee. Ze heeft geen slaapzak nodig, want ze slaapt in een hotel.<\/b><\/div><p>🤔 Pourquoi n’a-t-elle pas besoin d’un sac de couchage ?<\/p>", "o": ["Parce qu’elle dort à l’hôtel.", "Parce qu’il y a des moustiques.", "Parce qu’elle va en Espagne."], "w": "<b>want<\/b> = car. La raison vient après."}, {"t": "qcm", "h": "📖 Texte 3 · Lina", "q": "<div class=\"ph\"><b>Beste Reda, morgen vertrek ik. In mijn toilettas zitten mijn tandenborstel, tandpasta en shampoo. Zeep neem ik niet mee, want ik heb douchegel. Voor het geld neem ik mijn bankkaart en een beetje cash geld mee. Tot ziens, Lina<\/b><\/div><p>Quand part-elle ?<\/p>", "o": ["demain", "aujourd’hui", "la semaine prochaine"], "w": "morgen = demain."}, {"t": "qcm", "h": "📖 Texte 3 · Lina", "q": "<div class=\"ph\"><b>Beste Reda, morgen vertrek ik. In mijn toilettas zitten mijn tandenborstel, tandpasta en shampoo. Zeep neem ik niet mee, want ik heb douchegel. Voor het geld neem ik mijn bankkaart en een beetje cash geld mee. Tot ziens, Lina<\/b><\/div><p>🤔 Pourquoi ne prend-elle pas de savon ?<\/p>", "o": ["Elle a du gel douche.", "Elle a du shampoing.", "Elle n’a pas de trousse de toilette."], "w": "« want ik heb <b>douchegel<\/b> »."}, {"t": "qcm", "h": "📖 Texte 3 · Lina", "q": "<div class=\"ph\"><b>Beste Reda, morgen vertrek ik. In mijn toilettas zitten mijn tandenborstel, tandpasta en shampoo. Zeep neem ik niet mee, want ik heb douchegel. Voor het geld neem ik mijn bankkaart en een beetje cash geld mee. Tot ziens, Lina<\/b><\/div><p>Comment va-t-elle payer ?<\/p>", "o": ["avec sa carte et un peu d’argent liquide", "seulement avec sa carte", "seulement en liquide"], "w": "bankkaart <b>en<\/b> een beetje cash geld."}, {"t": "qcm", "h": "📖 Comme p. 55 · Noor", "q": "<div class=\"ph\"><b>Noor: Mijn fototoestel is het eerste ding in mijn koffer. Ik wil veel foto’s nemen. Ik hou van zwemmen. Daarom neem ik mijn zwemkledij mee. Mijn gsm is ook nodig, want ik wil mijn moeder bellen.<\/b><\/div><p>Que met-elle en premier dans sa valise ?<\/p>", "o": ["son appareil photo", "son maillot", "son gsm"], "w": "« het <b>eerste<\/b> ding » = la première chose."}, {"t": "qcm", "h": "📖 Comme p. 55 · Noor", "q": "<div class=\"ph\"><b>Noor: Mijn fototoestel is het eerste ding in mijn koffer. Ik wil veel foto’s nemen. Ik hou van zwemmen. Daarom neem ik mijn zwemkledij mee. Mijn gsm is ook nodig, want ik wil mijn moeder bellen.<\/b><\/div><p>🤔 Pourquoi prend-elle ses affaires de natation ?<\/p>", "o": ["Parce qu’elle aime nager.", "Parce qu’elle veut faire des photos.", "Parce qu’elle veut appeler sa mère."], "w": "« Ik hou van <b>zwemmen<\/b>. Daarom… »"}, {"t": "qcm", "h": "📖 Comme p. 55 · Adam", "q": "<div class=\"ph\"><b>Adam: Ik ben fan van wandelen. Ik neem mijn wandelschoenen en mijn rugzak mee. In mijn rugzak zit een drinkbus, want water is belangrijk. Ik neem ook twee boeken mee.<\/b><\/div><p>Qu’est-ce qui est dans son sac à dos ?<\/p>", "o": ["une gourde", "des chaussures", "un chargeur"], "w": "« In mijn rugzak zit een <b>drinkbus<\/b>. »"}, {"t": "qcm", "h": "📖 Comme p. 55 · Adam", "q": "<div class=\"ph\"><b>Adam: Ik ben fan van wandelen. Ik neem mijn wandelschoenen en mijn rugzak mee. In mijn rugzak zit een drinkbus, want water is belangrijk. Ik neem ook twee boeken mee.<\/b><\/div><p>🤔 Pourquoi ? Choisis la phrase qui le prouve.<\/p>", "o": ["water is belangrijk", "Ik ben fan van wandelen", "Ik neem ook twee boeken mee"], "w": "<b>want<\/b> = car."}],G=[["🔤 Les mots (1)", 6], ["🔤 Les mots (2)", 6], ["🧾 La liste de voyage", 8], ["✏️ Je complète", 6], ["💬 Les phrases", 3], ["📖 Texte 1 et 2", 6], ["📖 Texte 3", 3], ["📖 Comme à l’examen", 4]],KEY="nl-koffer-lezen.html";
+let i=0,good=0,total=0,g=0,done=[];
+try{done=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const first=k=>G.slice(0,k).reduce((a,x)=>a+x[1],0);
+function start(k){g=k;i=first(k);good=total=0;show()}
+function home(){
+ M.innerHTML='';window.scrollTo(0,0);document.querySelector('.prog').style.display='none';document.getElementById('n').textContent='Une série à la fois. Ensuite, pause !';
+ const todo=G.findIndex((x,k)=>!done.includes(k));
+ G.forEach((x,k)=>{const b=btn('<b>'+(done.includes(k)?'✅ ':'')+'Série '+(k+1)+'</b><br>'+x[0],'opt',()=>start(k));if(k===todo)b.style.cssText='border:4px solid #c98a1b;background:#fff6e5';M.append(b)});
+}
+const M=document.getElementById('m');
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.innerHTML=x;return e};
+const mix=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const btn=(t,c,f)=>{const b=h('button',c,t);b.type='button';b.onclick=f;return b};
+function next(){i++;show()}
+function fb(card,ok,why){const f=h('div','fb '+(ok?'ok':'bad'),(ok?'✅ Goed zo ! ':'❌ ')+why);card.append(f,btn('Suivant ➜','go',next));f.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function show(){
+ M.innerHTML='';window.scrollTo(0,0);
+ const a=first(g),len=G[g][1],end=i>=a+len;
+ document.querySelector('.prog').style.display='';
+ document.getElementById('bar').style.width=(100*(i-a)/len)+'%';
+ document.getElementById('n').textContent='Série '+(g+1)+' · '+(end?'terminée':'étape '+(i-a+1)+' sur '+len);
+ const c=h('div','card');M.append(c);
+ if(end){
+  if(!done.includes(g))done.push(g);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+  c.append(h('h2',0,'🎉 Bravo Yaso !'));if(total)c.append(h('p',0,'Juste du premier coup : <b>'+good+' / '+total+'</b>'));
+  c.append(h('p',0,'☕ Fais une petite pause.'));if(g+1<G.length)c.append(btn('Série suivante ➜','go',()=>start(g+1)));
+  c.append(btn('📋 Voir les séries','go s',home));return}
+ const s=S[i];
+ c.append(h('h2',0,s.h));
+ if(s.img){const im=h('img');im.src=IMG;im.alt='Dessin de la classe';c.append(im)}
+ if(s.t==='info'){if(s.html)c.append(h('div',0,s.html));(s.ph||[]).forEach(p=>c.append(h('div','ph','<b>'+p[0]+'</b><span>'+p[1]+'</span>')));c.append(btn('J’ai lu ➜','go',next))}
+ if(s.t==='qcm'){total++;if(s.q)c.append(h('p',0,s.q));let done=false;const list=mix(s.o.map((x,k)=>k));
+  list.forEach(k=>{const b=btn(s.o[k],'opt',()=>{if(done)return;done=true;const ok=k===0;if(ok)good++;b.classList.add(ok?'ok':'bad');if(!ok)c.querySelectorAll('.opt')[list.indexOf(0)].classList.add('ok');fb(c,ok,s.w)});c.append(b)})}
+ if(s.t==='order'){total++;c.append(h('p',0,s.q),h('p','n','Touche les mots dans le bon ordre.'));
+  const words=s.a.split(' ');const line=h('div','line'),bank=h('div');let tries=0,picked=[];
+  let sh=words.map((w,k)=>[w,k]);do{sh=mix(sh)}while(words.length>1&&sh.map(x=>x[0]).join(' ')===s.a);
+  const out=h('div');
+  sh.forEach(([w])=>{const b=btn(w,'tile',()=>{b.disabled=true;const t=btn(w,'tile',()=>{t.remove();b.disabled=false;picked.splice(picked.indexOf(t),1);out.innerHTML=''});picked.push(t);line.append(t);out.innerHTML='';
+     if(picked.length===words.length){const got=picked.map(x=>x.textContent).join(' ');const ok=got===s.a||(s.alt||[]).includes(got);tries++;
+       if(ok){if(tries===1)good++;line.querySelectorAll('.tile').forEach(x=>{x.disabled=true;x.classList.add('ok')});fb(c,true,s.w)}
+       else{out.append(h('div','fb bad','❌ Pas encore. Indice : '+s.w),btn('Effacer et réessayer','go s',()=>{picked=[];line.innerHTML='';out.innerHTML='';bank.querySelectorAll('button').forEach(x=>x.disabled=false)}),btn('Voir la réponse','go s',()=>{out.innerHTML='';fb(c,false,'Réponse : <b>'+s.a+'</b>')}))}}});bank.append(b)});
+  c.append(line,bank,out)}
+ if(s.t==='letter')letter(c,s);
+}
+function letter(c,s){
+ const sel={};const field=(label,key,opts)=>{c.append(h('p',0,'<b>'+label+'</b>'));const box=h('div');opts.forEach(o=>{const b=btn(o,'chip',()=>{box.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');sel[key]=o});box.append(b)});c.append(box)};
+ c.append(h('p',0,'<b>Prénom de ton ami(e)</b>'));const name=h('input');name.value='Reda';c.append(name);
+ field('1. Saluer','a',['Hallo','Dag','Beste']);
+ field('2. Prendre des nouvelles','b',['Alles goed?','Hoe gaat het met jou?']);
+ field('3. Annoncer','c',['Ik ga over mijn vakantie spreken.','Ik zal over mijn vakantie praten.']);
+ c.append(h('p',0,'<b>4. Tes activités : choisis au moins 5</b> <span id="cnt">(0)</span>'));
+ const acts=s.acts,on=new Set();acts.forEach((a,k)=>{const b=btn(a[0]+'<br><small>'+a[1]+'</small>','chip',()=>{on.has(k)?on.delete(k):on.add(k);b.classList.toggle('on');c.querySelector('#cnt').textContent='('+on.size+')'});c.append(b)});
+ field('5. Ton avis','d',['Het was heel leuk.','Het was tof.','Het was niet leuk.']);
+ field('6. La météo','e',['Het was warm en zonnig.','Het was koud.','Het was fris.']);
+ c.append(h('p',0,'La question, le projet et la fin : <b>écris-les toi-même</b>.'));
+ const q=h('input');q.placeholder='7. Et toi, qu’as-tu fait ?';const p=h('input');p.placeholder='8. Prochaines vacances : ensemble ?';const e=h('input');e.placeholder='9. J’attends ta réponse';[q,p,e].forEach(x=>{x.autocapitalize='sentences';x.spellcheck=false;c.append(x)});
+ const out=h('div');
+ c.append(btn('✉️ Voir ma lettre','go',()=>{out.innerHTML='';
+  const miss=[];if(!'abcde'.split('').every(k=>sel[k]))miss.push('un choix aux points 1, 2, 3, 5 et 6');if(on.size<5)miss.push('5 activités');if(!q.value.trim()||!p.value.trim()||!e.value.trim())miss.push('les phrases 7, 8 et 9');
+  if(miss.length){out.append(h('div','fb bad','Il manque : '+miss.join(' ; ')+'.'));return}
+  const list=[...on].map((k,n)=>n===0?'Tijdens de vakantie '+acts[k][2]+'.':acts[k][0]+'.');
+  const txt=sel.a+' '+name.value+',\n\n'+sel.b+'\n'+sel.c+'\n'+list.join('\n')+'\n'+sel.d+' '+sel.e+'\n\n'+q.value+'\n'+p.value+'\n'+e.value+'\n\nMet vriendelijke groeten,\nYacine';
+  const pre=h('pre');pre.textContent=txt;out.append(pre,h('div','ph','<b>Vérifie tes phrases 7, 8, 9 :</b><span>En jij, wat heb je tijdens de vakantie gedaan?<br>Volgende vakantie gaan we activiteiten samen organiseren. Wil je?<br>Ik wacht op je antwoord.</span>'),h('p',0,'✍️ Maintenant : recopie ta lettre sur une feuille.'),btn('Terminer ➜','go s',next));out.scrollIntoView({behavior:'smooth'})}),out)
+}
+home();
+</script>
+</body></html>
